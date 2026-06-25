@@ -1,17 +1,31 @@
 import pandas as pd
-from sqlalchemy import create_engine
 
-engine = create_engine(
-    "postgresql://postgres:new_password@localhost:5432/Final"
-)
+df = pd.read_csv("data/raw/crypto_raw.csv")
 
-df = pd.read_csv("data/processed/crypto_clean.csv")
+columns = [
+    "id",
+    "symbol",
+    "name",
+    "current_price",
+    "market_cap",
+    "total_volume",
+    "price_change_percentage_24h"
+]
 
-df.to_sql(
-    "crypto_market",
-    engine,
-    if_exists="append",
-    index=False
-)
+df = df[columns]
 
-print("Data loaded")
+df = df.dropna()
+
+df.columns = [
+    "coin_id",
+    "symbol",
+    "name",
+    "price",
+    "market_cap",
+    "volume",
+    "change_24h"
+]
+
+df.to_csv("data/processed/crypto_clean.csv", index=False)
+
+print("Clean data saved")
